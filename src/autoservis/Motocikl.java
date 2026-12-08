@@ -5,7 +5,7 @@ public class Motocikl extends Vozilo {
     private int kubikaza; 
 
     public Motocikl(String registracija, String marka, String model, int godiste,
-                    int kilometraza, Vlasnik vlasnik, int kubikaza) {
+                   int kilometraza, Vlasnik vlasnik, int kubikaza) {
         super(registracija, marka, model, godiste, kilometraza, vlasnik);
         setKubikaza(kubikaza);
     }
