@@ -1,41 +1,40 @@
 package autoservis;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
 public class Main {
 
     public static void main(String[] args) {
-        // privremena proba klase ServisniNalog
-        Vlasnik marko = new Vlasnik("Marko", "Markovic", "0641234567");
-        Vlasnik jovan = new Vlasnik("Jovan", "Jovanovic", "0659876543");
+        // privremena proba klase Servis
+        Servis servis = new Servis("Auto servis Valjevo");
+        servis.dodajPrimere();
 
-        Vozilo mazda = new Automobil("VA123AB", "Mazda", "2", 2004, 250000, marko, "dizel", 5);
-        Vozilo yamaha = new Motocikl("VA456CD", "Yamaha", "MT-07", 2019, 18000, jovan, 689);
-        Vozilo man = new Kamion("BG789EF", "MAN", "TGX", 2015, 640000, jovan, 3, 18);
+        System.out.println("=== Vozila ===");
+        servis.ispisiVozila();
 
-        List<ServisniNalog> nalozi = new ArrayList<>();
-        nalozi.add(new ServisniNalog(mazda, "zamena zupcastog kaisa", 3, 15000));
-        nalozi.add(new ServisniNalog(yamaha, "mali servis", 1.5, 6000));
-        nalozi.add(new ServisniNalog(man, "zamena kocionih plocica", 4, 32000));
+        System.out.println("\n=== Nalozi ===");
+        servis.ispisiNaloge();
 
-        nalozi.get(0).zavrsi();
+        System.out.println("\n=== Nalozi sortirani po ceni ===");
+        servis.ispisiNalogeSortiranoPoCeni();
 
-        System.out.println("=== Svi nalozi ===");
-        for (ServisniNalog n : nalozi) {
-            System.out.println(n);
+        System.out.println("\n=== Statistika ===");
+        servis.statistikaVozila();
+
+        System.out.println("\nUkupna zarada (zavrseni nalozi): " + servis.ukupnaZarada() + " din");
+
+        // probe gresaka
+        try {
+            servis.dodajVozilo(new Motocikl("va123ab", "Honda", "CBR", 2010, 30000,
+                    new Vlasnik("Pera", "Peric", "0601234567"), 600));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Greska: " + e.getMessage());
         }
 
-        Collections.sort(nalozi); // koristi compareTo (po ceni)
-
-        System.out.println("\n=== Sortirano po ceni ===");
-        for (ServisniNalog n : nalozi) {
-            System.out.println(n);
+        try {
+            servis.obrisiVozilo("BG789EF");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Greska: " + e.getMessage());
         }
 
-        // promenljiva tipa INTERFEJSA
-        Naplativo nesto = nalozi.get(0);
-        System.out.println("\nNajjeftiniji nalog kosta: " + nesto.izracunajCenu() + " din");
+        System.out.println("Ponovno zatvaranje naloga 1 uspelo? " + servis.zatvoriNalog(1));
     }
 }
