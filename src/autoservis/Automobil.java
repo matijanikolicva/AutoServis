@@ -2,12 +2,12 @@ package autoservis;
 
 public class Automobil extends Vozilo {
 
-    private String gorivo;   // benzin, dizel, plin ili struja
-    private int brojVrata;   // 2 do 5
+    private String gorivo;   
+    private int brojVrata;  
 
     public Automobil(String registracija, String marka, String model, int godiste,
                      int kilometraza, Vlasnik vlasnik, String gorivo, int brojVrata) {
-        super(registracija, marka, model, godiste, kilometraza, vlasnik); // konstruktor roditelja
+        super(registracija, marka, model, godiste, kilometraza, vlasnik);
         setGorivo(gorivo);
         setBrojVrata(brojVrata);
     }
