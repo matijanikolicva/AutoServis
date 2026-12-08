@@ -9,7 +9,7 @@ public abstract class Vozilo {
     private String model;
     private int godiste;
     private int kilometraza;
-    private Vlasnik vlasnik; // vozilo IMA vlasnika (to nije nasledjivanje)
+    private Vlasnik vlasnik; 
 
     public Vozilo(String registracija, String marka, String model,
                   int godiste, int kilometraza, Vlasnik vlasnik) {
