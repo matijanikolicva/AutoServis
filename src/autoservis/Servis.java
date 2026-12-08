@@ -27,7 +27,14 @@ public class Servis {
         this.naziv = naziv.trim();
     }
 
-    // =================== VOZILA ===================
+   
+    public List<Vozilo> getVozila() {
+        return new ArrayList<>(vozila);
+    }
+
+    public List<ServisniNalog> getNalozi() {
+        return new ArrayList<>(nalozi);
+    }
 
     public void dodajVozilo(Vozilo vozilo) {
         if (vozilo == null) {
@@ -81,7 +88,8 @@ public class Servis {
     }
 
  
-    public void statistikaVozila() {
+  
+    public String getStatistika() {
         int automobila = 0;
         int dizelasa = 0;
         int motocikala = 0;
@@ -90,7 +98,7 @@ public class Servis {
         for (Vozilo v : vozila) {
             if (v instanceof Automobil) {
                 automobila++;
-                Automobil a = (Automobil) v;  
+                Automobil a = (Automobil) v;   
                 if (a.getGorivo().equals("dizel")) {
                     dizelasa++;
                 }
@@ -101,10 +109,14 @@ public class Servis {
             }
         }
 
-        System.out.println("Ukupno vozila: " + vozila.size());
-        System.out.println("  automobila: " + automobila + " (od toga na dizel: " + dizelasa + ")");
-        System.out.println("  motocikala: " + motocikala);
-        System.out.println("  kamiona:    " + kamiona);
+        return "Ukupno vozila: " + vozila.size() + "\n"
+                + "  automobila: " + automobila + " (od toga na dizel: " + dizelasa + ")\n"
+                + "  motocikala: " + motocikala + "\n"
+                + "  kamiona:    " + kamiona;
+    }
+
+    public void statistikaVozila() {
+        System.out.println(getStatistika());
     }
 
     // =================== NALOZI ===================
@@ -149,11 +161,15 @@ public class Servis {
         }
     }
 
-    public void ispisiNalogeSortiranoPoCeni() {
-      
+    public List<ServisniNalog> getNaloziSortiranoPoCeni() {
+        
         List<ServisniNalog> kopija = new ArrayList<>(nalozi);
         Collections.sort(kopija); 
-        for (ServisniNalog n : kopija) {
+        return kopija;
+    }
+
+    public void ispisiNalogeSortiranoPoCeni() {
+        for (ServisniNalog n : getNaloziSortiranoPoCeni()) {
             System.out.println(n);
         }
     }
