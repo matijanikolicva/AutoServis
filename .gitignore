@@ -1,0 +1,7 @@
+# kompajlirani fajlovi
+bin/
+*.class
+
+# sistemski fajlovi
+.DS_Store
+Thumbs.db
